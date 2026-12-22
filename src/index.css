@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #111C45;
+  --color-navy-light: #1A295E;
+  --color-royal: #5368E7;
+  --color-royal-hover: #4256D4;
+  --color-lavender: #F2F0FF;
+  --color-lavender-dark: #E3DEFF;
+  --color-canvas: #F6F7FB;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F6F7FB;
+    color: #111C45;
+  }
+
+  button, a, [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Subtle card shadow tokens */
+.card-surface {
+  background: #FFFFFF;
+  border: 1px solid rgba(17, 28, 69, 0.06);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(17, 28, 69, 0.03), 0 8px 24px -12px rgba(17, 28, 69, 0.08);
+}
+
+.card-surface-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-surface-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(17, 28, 69, 0.06), 0 16px 32px -16px rgba(83, 104, 231, 0.16);
+  border-color: rgba(83, 104, 231, 0.22);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fadeInUp 0.28s ease-out both;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+.typing-dot {
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.06); }
+}
+.animate-pulse-soft {
+  animation: pulseSoft 2.4s infinite ease-in-out;
+}
